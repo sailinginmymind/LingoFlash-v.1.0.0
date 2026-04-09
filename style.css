@@ -1,0 +1,855 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LingoFlash 🎀 Hello Kitty Edition — style.css v3.0
+   Pulizia completa: duplicati rimossi, mobile-first, struttura ordinata
+═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+/* ── VARIABILI ─────────────────────────────────────────────────────────────── */
+
+:root {
+    --bg:           #fff0f3;
+    --pink:         #ffb7c5;
+    --dark-pink:    #ff4d6d;
+    --red:          #ff0e34;
+    --white:        #ffffff;
+    --text:         #4a424a;
+    --shadow:       0 10px 30px rgba(255, 77, 109, 0.12);
+    --r-card:       28px;
+    --r-btn:        20px;
+    --transition:   all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --btn-speed:    all 0.2s ease;
+}
+
+/* ── RESET & BASE ──────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    background: var(--bg);
+    color:       var(--text);
+    font-family: 'Nunito', sans-serif;
+    margin:      0;
+    min-height:  100vh;
+    touch-action: manipulation;
+}
+
+/* ── NAVIGAZIONE FISSA ─────────────────────────────────────────────────────── */
+
+.main-nav {
+    position:        fixed;
+    top:             0;
+    left:            0;
+    width:           100%;
+    height:          60px;
+    background:      var(--white);
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    gap:             20px;
+    border-bottom:   2px solid var(--pink);
+    box-shadow:      0 2px 10px rgba(0,0,0,0.05);
+    z-index:         9999;
+    overflow-x:      auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nav-btn {
+    flex:          0 0 auto;
+    background:    none;
+    border:        none;
+    padding:       8px 14px;
+    font-size:     0.9rem;
+    color:         var(--pink);
+    cursor:        pointer;
+    transition:    var(--transition);
+    border-radius: 12px;
+    white-space:   nowrap;
+}
+
+.nav-btn.active {
+    color:         var(--dark-pink);
+    border-bottom: 2px solid var(--dark-pink);
+    transform:     scale(1.05);
+}
+
+/* ── LAYOUT PRINCIPALE ─────────────────────────────────────────────────────── */
+
+.app-layout {
+    width:     100%;
+    max-width: 1000px;
+    margin:    0 auto;
+    padding:   80px 20px 30px;
+}
+
+/* ── GESTIONE PAGINE ───────────────────────────────────────────────────────── */
+
+.page-content        { display: none; }
+.page-content.active { display: block; }
+
+/* ── LAYOUT GESTIONE (2 colonne) ───────────────────────────────────────────── */
+
+.manage-layout {
+    display:               grid;
+    grid-template-columns: 300px 1fr;
+    gap:                   20px;
+    align-items:           start;
+}
+
+/* ── SIDEBAR ───────────────────────────────────────────────────────────────── */
+
+.sidebar {
+    background:    var(--white);
+    border-radius: 24px;
+    padding:       22px;
+    box-shadow:    var(--shadow);
+    position:      sticky;
+    top:           80px;
+}
+
+.sidebar h3 {
+    margin:      0 0 16px;
+    font-weight: 900;
+    color:       var(--dark-pink);
+}
+
+/* ── CARTELLE ──────────────────────────────────────────────────────────────── */
+
+.empty-state {
+    padding:     20px;
+    text-align:  center;
+    color:       var(--pink);
+    font-weight: 700;
+}
+
+.folder-item {
+    display:       flex;
+    align-items:   center;
+    background:    #fdf2f4;
+    border-radius: 16px;
+    margin-bottom: 8px;
+    padding-right: 10px;
+    transition:    var(--transition);
+}
+
+.folder-item.active {
+    background: var(--dark-pink);
+    transform:  translateX(4px);
+}
+
+.folder-btn {
+    flex-grow:   1;
+    display:     flex;
+    align-items: center;
+    gap:         8px;
+    background:  transparent;
+    color:       inherit;
+    border:      none;
+    padding:     12px 16px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    font-size:   0.95rem;
+    cursor:      pointer;
+    text-align:  left;
+}
+
+.folder-item.active .folder-btn { color: white; }
+
+.word-count {
+    margin-left:   auto;
+    background:    rgba(255, 77, 109, 0.12);
+    color:         var(--dark-pink);
+    border-radius: 10px;
+    padding:       2px 7px;
+    font-size:     0.7rem;
+    font-weight:   900;
+}
+
+.folder-item.active .word-count {
+    background: rgba(255,255,255,0.25);
+    color:      white;
+}
+
+.folder-actions {
+    display:     flex;
+    gap:         6px;
+    opacity:     0;
+    transition:  0.2s;
+    flex-shrink: 0;
+}
+
+.folder-item:hover .folder-actions { opacity: 1; }
+
+.delete-folder {
+    cursor:     pointer;
+    font-size:  0.9rem;
+    filter:     grayscale(1);
+    transition: var(--transition);
+}
+
+.delete-folder:hover {
+    filter:    grayscale(0);
+    transform: scale(1.2);
+}
+
+/* ── CREA CARTELLA ─────────────────────────────────────────────────────────── */
+
+#btn-toggle-new-folder {
+    width:         100%;
+    background:    white;
+    border:        2px dashed var(--pink);
+    color:         var(--pink);
+    padding:       12px;
+    border-radius: 16px;
+    margin-top:    10px;
+    font-family:   'Nunito', sans-serif;
+    font-weight:   800;
+    cursor:        pointer;
+    transition:    var(--transition);
+}
+
+#btn-toggle-new-folder:hover {
+    background:   var(--bg);
+    color:        var(--dark-pink);
+    border-color: var(--dark-pink);
+}
+
+.new-folder-input-area {
+    background:    var(--bg);
+    padding:       15px;
+    border-radius: 20px;
+    margin-top:    10px;
+    border:        2px solid var(--pink);
+}
+
+.new-folder-area {
+    display:        flex;
+    flex-direction: column;
+    gap:            8px;
+    margin-top:     16px;
+}
+
+.new-folder-area input { margin-bottom: 0; }
+
+.folder-input-actions {
+    display:    flex;
+    gap:        6px;
+    margin-top: 8px;
+}
+
+#btn-cancel-folder {
+    background:    #ccc;
+    color:         white;
+    padding:       8px 12px;
+    border-radius: 10px;
+    font-size:     0.8rem;
+    border:        none;
+    cursor:        pointer;
+    font-family:   'Nunito', sans-serif;
+    font-weight:   800;
+}
+
+/* ── LINGUA DI STUDIO ──────────────────────────────────────────────────────── */
+
+.language-config {
+    margin-top:  22px;
+    padding-top: 15px;
+    border-top:  2px dashed var(--pink);
+}
+
+.language-config small {
+    display:        block;
+    font-weight:    900;
+    font-size:      0.65rem;
+    color:          var(--pink);
+    margin-bottom:  8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.lang-select {
+    appearance:          none;
+    background-color:    white;
+    background-image:    url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ffb7c5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat:   no-repeat;
+    background-position: right 10px center;
+    background-size:     15px;
+    width:               100%;
+    padding:             12px 15px;
+    border:              2px solid var(--pink);
+    border-radius:       14px;
+    font-family:         'Nunito', sans-serif;
+    font-weight:         700;
+    color:               var(--text);
+    cursor:              pointer;
+    outline:             none;
+    transition:          var(--transition);
+}
+
+.lang-select:hover,
+.lang-select:focus {
+    border-color: var(--dark-pink);
+    box-shadow:   0 4px 12px rgba(255, 183, 197, 0.3);
+}
+
+/* ── BACKUP ────────────────────────────────────────────────────────────────── */
+
+.backup-zone {
+    margin-top:            18px;
+    padding-top:           15px;
+    border-top:            2px dashed var(--bg);
+    display:               grid;
+    grid-template-columns: 1fr 1fr;
+    gap:                   8px;
+}
+
+.btn-backup {
+    background:    white;
+    border:        2px solid var(--pink);
+    color:         var(--dark-pink);
+    padding:       8px;
+    border-radius: 12px;
+    font-size:     0.75rem;
+    box-shadow:    0 3px 0 var(--pink);
+    font-family:   'Nunito', sans-serif;
+    font-weight:   800;
+    cursor:        pointer;
+    transition:    var(--transition);
+    opacity:       0.85;
+}
+
+.btn-backup:hover {
+    background:   var(--bg);
+    border-color: var(--dark-pink);
+    opacity:      1;
+}
+
+/* ── HEADER PAGINA ─────────────────────────────────────────────────────────── */
+
+header { margin-bottom: 20px; }
+
+header h1 {
+    font-size:   clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    color:       var(--dark-pink);
+    margin:      0 0 4px;
+}
+
+.title-icon { font-size: 2rem; }
+
+#current-folder-display {
+    color:       #bbb;
+    font-size:   0.9rem;
+    font-weight: 700;
+}
+
+.folder-badge {
+    background:    var(--pink);
+    color:         white;
+    padding:       4px 12px;
+    border-radius: 20px;
+    font-size:     0.85rem;
+    font-weight:   900;
+}
+
+.folder-badge.hidden { display: none; }
+
+/* ── CARD ──────────────────────────────────────────────────────────────────── */
+
+.card {
+    background:    var(--white);
+    border-radius: var(--r-card);
+    padding:       32px;
+    box-shadow:    var(--shadow);
+    margin-bottom: 24px;
+}
+
+.card h2 {
+    margin:      0 0 20px;
+    font-weight: 900;
+    color:       var(--dark-pink);
+}
+
+/* ── INPUT ─────────────────────────────────────────────────────────────────── */
+
+input[type="text"] {
+    width:         100%;
+    background:    #f8f9fa;
+    border:        2px solid #f1f1f1;
+    padding:       16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    font-family:   'Nunito', sans-serif;
+    font-size:     1rem;
+    color:         var(--text);
+    outline:       none;
+    transition:    border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--pink);
+    box-shadow:   0 0 0 3px rgba(255, 183, 197, 0.2);
+}
+
+input[type="text"]::placeholder { text-transform: none; }
+
+#eng-word,
+#target-word,
+#pronunciation { text-transform: capitalize; }
+
+.input-group {
+    display:       flex;
+    gap:           8px;
+    margin-bottom: 12px;
+}
+
+.input-group input[type="text"] {
+    margin-bottom: 0;
+    flex-grow:     1;
+}
+
+/* ── BOTTONI — BASE ────────────────────────────────────────────────────────── */
+
+button {
+    cursor:          pointer;
+    font-weight:     800;
+    font-family:     'Nunito', sans-serif;
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    border:          none;
+    transition:      var(--btn-speed);
+}
+
+button:active {
+    transform:  translateY(4px) !important;
+    box-shadow: none !important;
+}
+
+/* ── BOTTONI — VARIANTI ────────────────────────────────────────────────────── */
+
+#btn-save {
+    background:    var(--dark-pink);
+    color:         white;
+    box-shadow:    0 6px 0 #d6468a;
+    padding:       18px;
+    border-radius: var(--r-btn);
+    width:         100%;
+    font-size:     1rem;
+}
+
+#btn-generate {
+    background:    var(--red);
+    color:         white;
+    box-shadow:    0 6px 0 #b30c25;
+    padding:       18px;
+    border-radius: var(--r-btn);
+    width:         100%;
+    margin-bottom: 15px;
+    font-size:     1rem;
+}
+
+#btn-add-folder {
+    background:    var(--dark-pink);
+    color:         white;
+    padding:       10px 18px;
+    border-radius: 12px;
+    box-shadow:    0 4px 0 #d6468a;
+    white-space:   nowrap;
+    flex-shrink:   0;
+}
+
+.btn-addon {
+    background:    var(--pink);
+    color:         white;
+    border-radius: 16px;
+    width:         52px;
+    height:        54px;
+    font-size:     1.2rem;
+    box-shadow:    0 4px 0 #d6468a;
+    flex-shrink:   0;
+}
+
+.btn-addon:hover { background: var(--dark-pink); }
+
+.btn-reveal {
+    background:    white;
+    border:        2px solid var(--pink);
+    color:         var(--dark-pink);
+    padding:       12px 24px;
+    border-radius: var(--r-btn);
+    font-size:     0.95rem;
+    width:         100%;
+}
+
+.btn-reveal:hover { background: var(--bg); }
+
+.btn-icon {
+    background:    #ffeef2;
+    border:        2px solid var(--pink);
+    border-radius: 50%;
+    width:         45px;
+    height:        45px;
+    font-size:     1.2rem;
+    box-shadow:    0 4px 0 var(--pink);
+    flex-shrink:   0;
+}
+
+.btn-icon:hover { background: var(--bg); }
+
+.btn-delete-word {
+    background:    none;
+    border:        none;
+    cursor:        pointer;
+    font-size:     1.1rem;
+    padding:       4px 8px;
+    border-radius: 8px;
+    transition:    transform 0.2s, background 0.2s;
+}
+
+.btn-delete-word:hover {
+    transform:  scale(1.2);
+    background: #ffeef2;
+}
+
+/* ── QUIZ ──────────────────────────────────────────────────────────────────── */
+
+.quiz-container {
+    background:    #fff9fa;
+    border:        3px dashed var(--pink);
+    border-radius: 24px;
+    padding:       50px 20px;
+    text-align:    center;
+    margin-bottom: 25px;
+}
+
+.label {
+    display:        block;
+    font-size:      0.7rem;
+    font-weight:    900;
+    letter-spacing: 2px;
+    color:          #bbb;
+    margin-bottom:  10px;
+    text-transform: uppercase;
+}
+
+.question-text {
+    font-size:      clamp(2rem, 6vw, 3.2rem);
+    font-weight:    900;
+    color:          var(--dark-pink);
+    letter-spacing: -1px;
+    line-height:    1.2;
+}
+
+/* ── SELETTORE RAPIDO QUIZ ─────────────────────────────────────────────────── */
+
+.quiz-folder-selector {
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    flex-wrap:       wrap;
+    gap:             10px;
+    margin:          15px 0;
+    background:      var(--bg);
+    padding:         10px 14px;
+    border-radius:   20px;
+    border:          2px dashed var(--pink);
+}
+
+.quiz-folder-selector small {
+    color:          var(--dark-pink);
+    font-weight:    700;
+    text-transform: uppercase;
+    font-size:      0.75rem;
+}
+
+.folder-select-mini {
+    background:    white;
+    border:        2px solid var(--pink);
+    border-radius: 12px;
+    padding:       5px 15px;
+    font-family:   'Nunito', sans-serif;
+    color:         var(--dark-pink);
+    font-weight:   700;
+    cursor:        pointer;
+    outline:       none;
+    transition:    var(--transition);
+    box-shadow:    2px 2px 0 var(--pink);
+}
+
+.folder-select-mini:hover {
+    border-color: var(--dark-pink);
+    transform:    translateY(-2px);
+    box-shadow:   4px 4px 0 var(--pink);
+}
+
+.folder-select-mini:focus { border-color: var(--dark-pink); }
+
+/* ── SOLUZIONE QUIZ ────────────────────────────────────────────────────────── */
+
+.answer-wrapper  { margin-top: 10px; }
+.spoiler-control { margin-bottom: 10px; }
+
+.solution-box {
+    background:    var(--white);
+    border:        2px solid var(--pink);
+    border-radius: 20px;
+    opacity:       0;
+    max-height:    0;
+    overflow:      hidden;
+    transition:    all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display:       grid;
+    grid-template-columns: 1fr 1fr;
+    align-items:   center;
+}
+
+.solution-box.reveal {
+    max-height: 280px;
+    opacity:    1;
+    padding:    25px 0;
+    margin-top: 15px;
+    box-shadow: var(--shadow);
+}
+
+.sol-item {
+    display:         flex;
+    flex-direction:  column;
+    align-items:     center;
+    justify-content: center;
+    padding:         10px;
+    gap:             8px;
+}
+
+.sol-item:first-child { border-right: 2px solid var(--bg); }
+
+.sol-item small {
+    text-transform: uppercase;
+    color:          #bbb;
+    font-weight:    800;
+    font-size:      0.7rem;
+    letter-spacing: 1px;
+}
+
+.main-word {
+    font-size:   clamp(2.2rem, 7vw, 3.5rem);
+    font-weight: 900;
+    color:       var(--dark-pink);
+    line-height: 1;
+}
+
+.sub-word {
+    font-size:     1.4rem;
+    color:         var(--text);
+    background:    var(--bg);
+    padding:       8px 16px;
+    border-radius: 12px;
+    font-weight:   700;
+}
+
+/* ── TABELLA PAROLE ────────────────────────────────────────────────────────── */
+
+.table-container {
+    overflow-y:    auto;
+    overflow-x:    auto;
+    max-height:    400px;
+    margin-top:    15px;
+    border:        1px solid #ffeef2;
+    border-radius: 12px;
+}
+
+.table-container::-webkit-scrollbar       { width: 6px; height: 6px; }
+.table-container::-webkit-scrollbar-track { background: var(--bg); }
+.table-container::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 3px; }
+
+table {
+    width:           100%;
+    min-width:       400px;
+    border-collapse: collapse;
+}
+
+thead {
+    position: sticky;
+    top:      0;
+    z-index:  10;
+}
+
+th {
+    background:     var(--pink);
+    color:          white;
+    font-weight:    900;
+    padding:        12px 14px;
+    text-align:     left;
+    white-space:    nowrap;
+    font-size:      0.85rem;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding:        11px 14px;
+    border-bottom:  1px solid #ffeef2;
+    vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: none; }
+tr:hover td      { background: #fff5f7; }
+
+/* ── TOAST ─────────────────────────────────────────────────────────────────── */
+
+.lf-toast {
+    position:       fixed;
+    bottom:         24px;
+    right:          24px;
+    color:          white;
+    padding:        12px 24px;
+    border-radius:  24px;
+    z-index:        99999;
+    font-family:    'Nunito', sans-serif;
+    font-weight:    800;
+    font-size:      0.95rem;
+    box-shadow:     0 8px 20px rgba(0,0,0,0.15);
+    opacity:        0;
+    transform:      translateY(16px);
+    transition:     opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.lf-toast.visible {
+    opacity:   1;
+    transform: translateY(0);
+}
+
+/* ── UTILITY ───────────────────────────────────────────────────────────────── */
+
+.hidden { display: none !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — TABLET  (≤ 850px)
+═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 850px) {
+
+    .manage-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        top:      auto;
+    }
+
+    .solution-box.reveal {
+        grid-template-columns: 1fr;
+        max-height:            420px;
+    }
+
+    .sol-item:first-child {
+        border-right:  none;
+        border-bottom: 2px solid var(--bg);
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE  (≤ 600px)
+═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+    /* Rendi il layout fluido eliminando i margini fissi */
+    .app-layout {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 70px 10px 24px !important; /* Riduci il padding laterale a 10px */
+    }
+
+    .manage-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 15px !important;
+    }
+
+    /* Forza il div.manage-main a occupare tutta la larghezza */
+    .manage-main {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important; /* Rimuovi il padding che stringe le card */
+    }
+
+    /* Le card devono ora espandersi */
+    .card, .sidebar {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        border-radius: 20px !important; /* Leggermente più compatti sui bordi */
+    }
+}
+
+/* ── SWIPE PREMIUM UI ── */
+
+#words-list-body tr {
+    position: relative;
+    background-color: #d63031; /* Un rosso più elegante (tipo Apple) */
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+#words-list-body td {
+    background-color: white; 
+    position: relative;
+    z-index: 2;
+    /* La transizione deve essere fluida solo al rilascio */
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    border-bottom: 1px solid #ffeef2;
+}
+
+/* Aggiunge un'ombra a destra della cella quando viene spostata */
+/* Questo elimina l'effetto "pezzo di carta piatto" */
+#words-list-body tr.swiping td {
+    box-shadow: 10px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Testo "Elimina" più stiloso */
+#words-list-body tr::after {
+    content: "ELIMINA 🗑️";
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    z-index: 1;
+    opacity: 0.7;
+}
+ /* Di base (PC), la colonna Azione è visibile */
+th:last-child, 
+td:last-child {
+    display: table-cell; /* Forza la visualizzazione su PC */
+}
+
+/* Solo su Mobile (sotto i 768px) nascondiamo la colonna */
+@media (max-width: 768px) {
+    th:last-child, 
+    td:last-child {
+        display: none !important;
+    }
+
+    /* Lo swipe lo attiviamo solo qui */
+    #words-list-body tr {
+        cursor: grab;
+    }
+}
+    
+    /* Impedisce lo scroll orizzontale della tabella */
+    .table-container {
+        overflow-x: hidden !important; 
+        touch-action: pan-y; /* Permette solo lo scroll verticale della pagina */
+    }
+
+    table {
+        min-width: 100% !important; /* Forza la tabella a stare nel bordo */
+        width: 100% !important;
+    }
+
+    
